@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos | L&L Boutique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            blush: { 50: '#FDF6F8', 100: '#F9EBEF', 200: '#F2DCE3', 300: '#E5C2CE' },
+            rosewood: { 800: '#4F313A', 900: '#3B242B' },
+            mauve: { 500: '#C76B84', 600: '#A84A64' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-blush-50 text-rosewood-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="bg-blush-100 border-b border-blush-200 py-6 px-4 text-center">
+    <a href="produtos.html" class="inline-block font-serif text-3xl sm:text-4xl tracking-widest font-medium text-rosewood-900">
+      L&amp;L <span class="font-light italic text-mauve-600">Boutique</span>
+    </a>
+    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-rosewood-800/70">Produtos</p>
+    <nav class="mt-4 pt-3 border-t border-blush-200/80 max-w-2xl mx-auto flex flex-wrap justify-center gap-4 sm:gap-6 text-xs uppercase tracking-widest text-rosewood-800">
+      <a href="produtos.html" class="font-semibold text-mauve-600">Produtos</a>
+      <a href="tops.html" class="hover:text-mauve-600 transition-colors">Tops</a>
+      <a href="bottoms.html" class="hover:text-mauve-600 transition-colors">Bottoms</a>
+      <a href="fale-conosco.html" class="hover:text-mauve-600 transition-colors">Fale Conosco</a>
+      <a href="login.html" class="hover:text-mauve-600 transition-colors">Login</a>
+      <a href="boutique.html" class="hover:text-mauve-600 transition-colors">Cadastro</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-gradient-to-b from-blush-100 to-blush-50 border-b border-blush-200 py-14 px-4 text-center">
+      <h1 class="font-serif text-4xl sm:text-5xl text-rosewood-900 mb-4">Bem-vinda à L&amp;L Boutique</h1>
+      <p class="text-rosewood-800/80 max-w-xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
+        Moda feminina com estilo, conforto e praticidade. Explore nossas coleções selecionadas e encontre exatamente a peça que você procura.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="tops.html" class="rounded-lg bg-mauve-600 hover:bg-rosewood-800 text-white text-xs uppercase tracking-widest font-medium px-7 py-3.5 transition-colors">
+          Ver Coleção Tops
+        </a>
+        <a href="bottoms.html" class="rounded-lg bg-white border border-mauve-600 text-mauve-600 hover:bg-blush-100 text-xs uppercase tracking-widest font-medium px-7 py-3.5 transition-colors">
+          Ver Coleção Bottoms
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="font-serif text-3xl text-center text-rosewood-900 mb-8">Navegue por Categoria</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-blush-200 shadow-xs text-center flex flex-col">
+          <h3 class="font-serif text-2xl text-rosewood-900 mb-2">Tops &amp; Blusas</h3>
+          <p class="text-sm text-rosewood-800/70 mb-6 flex-1">Blusas, bodys, vestidos e manga longa nos tamanhos P, M e G.</p>
+          <a href="tops.html" class="rounded-lg bg-mauve-600 hover:bg-rosewood-800 text-white text-xs uppercase tracking-wider py-2.5 transition-colors">Explorar Tops</a>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-blush-200 shadow-xs text-center flex flex-col">
+          <h3 class="font-serif text-2xl text-rosewood-900 mb-2">Bottoms &amp; Jeans</h3>
+          <p class="text-sm text-rosewood-800/70 mb-6 flex-1">Calças jeans skinny, mom e plus size com lycra do 34 ao 52.</p>
+          <a href="bottoms.html" class="rounded-lg bg-mauve-600 hover:bg-rosewood-800 text-white text-xs uppercase tracking-wider py-2.5 transition-colors">Explorar Bottoms</a>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-blush-200 shadow-xs text-center flex flex-col">
+          <h3 class="font-serif text-2xl text-rosewood-900 mb-2">Cadastro VIP</h3>
+          <p class="text-sm text-rosewood-800/70 mb-6 flex-1">Cadastre-se gratuitamente para receber novidades e acompanhar seus pedidos.</p>
+          <a href="boutique.html" class="rounded-lg bg-mauve-600 hover:bg-rosewood-800 text-white text-xs uppercase tracking-wider py-2.5 transition-colors">Fazer Cadastro</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-blush-100 border-t border-blush-200 mt-12 py-8 px-4 text-center text-rosewood-800/80">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-serif text-xl text-rosewood-900">L&amp;L <span class="italic text-mauve-600">Boutique</span></p>
+        <p class="text-xs mt-1">Moda feminina com estilo, conforto e praticidade.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs uppercase tracking-wider">
+        <a href="produtos.html" class="hover:text-mauve-600">Produtos</a>
+        <a href="tops.html" class="hover:text-mauve-600">Tops</a>
+        <a href="bottoms.html" class="hover:text-mauve-600">Bottoms</a>
+        <a href="fale-conosco.html" class="hover:text-mauve-600">Fale Conosco</a>
+      </div>
+    </div>
+    <p class="text-[11px] text-rosewood-800/60 mt-6 pt-4 border-t border-blush-200">
+      &copy; 2026 L&amp;L Boutique — Projeto de Extensão Web Standard. Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <script src="carrinho.js"></script>
+</body>
+</html>

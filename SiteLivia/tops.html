@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tops | L&L Boutique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            blush: { 50: '#FDF6F8', 100: '#F9EBEF', 200: '#F2DCE3', 300: '#E5C2CE' },
+            rosewood: { 800: '#4F313A', 900: '#3B242B' },
+            mauve: { 500: '#C76B84', 600: '#A84A64' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-blush-50 text-rosewood-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="bg-blush-100 border-b border-blush-200 py-6 px-4 text-center">
+    <a href="produtos.html" class="inline-block font-serif text-3xl sm:text-4xl tracking-widest font-medium text-rosewood-900">
+      L&amp;L <span class="font-light italic text-mauve-600">Boutique</span>
+    </a>
+    <p class="mt-1 text-xs uppercase tracking-[0.25em] text-rosewood-800/70">Tops</p>
+    <nav class="mt-4 pt-3 border-t border-blush-200/80 max-w-2xl mx-auto flex flex-wrap justify-center gap-4 sm:gap-6 text-xs uppercase tracking-widest text-rosewood-800">
+      <a href="produtos.html" class="hover:text-mauve-600 transition-colors">Produtos</a>
+      <a href="tops.html" class="font-semibold text-mauve-600">Tops</a>
+      <a href="bottoms.html" class="hover:text-mauve-600 transition-colors">Bottoms</a>
+      <a href="fale-conosco.html" class="hover:text-mauve-600 transition-colors">Fale Conosco</a>
+      <a href="login.html" class="hover:text-mauve-600 transition-colors">Login</a>
+      <a href="boutique.html" class="hover:text-mauve-600 transition-colors">Cadastro</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <footer class="bg-blush-100 border-t border-blush-200 mt-12 py-8 px-4 text-center text-rosewood-800/80">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-serif text-xl text-rosewood-900">L&amp;L <span class="italic text-mauve-600">Boutique</span></p>
+        <p class="text-xs mt-1">Moda feminina com estilo, conforto e praticidade.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs uppercase tracking-wider">
+        <a href="produtos.html" class="hover:text-mauve-600">Produtos</a>
+        <a href="tops.html" class="hover:text-mauve-600">Tops</a>
+        <a href="bottoms.html" class="hover:text-mauve-600">Bottoms</a>
+        <a href="fale-conosco.html" class="hover:text-mauve-600">Fale Conosco</a>
+      </div>
+    </div>
+    <p class="text-[11px] text-rosewood-800/60 mt-6 pt-4 border-t border-blush-200">
+      &copy; 2026 L&amp;L Boutique — Projeto de Extensão Web Standard. Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <script>
+    const products = [
+      { name: "Blusa Maryland", price: 59.90, image: "imagens/blusa-canela-power.jpg", sizes: ["P", "M"] },
+      { name: "Blusa Manga Longa Decote Quadrado", price: 74.90, image: "imagens/blusa-manga-longa-decote-quadrado.jpg", sizes: ["P", "M", "G"] },
+      { name: "Blusa Manga Longa Decote Quadrado Branca", price: 74.90, image: "imagens/blusa-manga-longa-branca.jpg", sizes: ["P", "M"] },
+      { name: "Body Maryland", price: 69.90, image: "imagens/body-pmg.jpg", sizes: ["P", "M", "G"] },
+      { name: "Vestido Maryland", price: 99.90, image: "imagens/vestido-alca.jpg", sizes: ["P", "M"] },
+      { name: "Vestido Azul Maryland", price: 109.90, image: "imagens/vestido-azul.jpg", sizes: ["P", "M", "G"] },
+      { name: "Vestido Rosa Maryland", price: 109.90, image: "imagens/vestido-rosa.jpg", sizes: ["P", "M", "G"] }
+    ];
+
+    const tamanhosSelecionados = {};
+    const grid = document.getElementById('product-grid');
+
+    function precoBR(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function selecionarTamanho(idx, tamanho, btn) {
+      tamanhosSelecionados[idx] = tamanho;
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        b.classList.remove('bg-mauve-600', 'text-white');
+        b.classList.add('bg-blush-100', 'text-rosewood-900');
+      });
+      btn.classList.remove('bg-blush-100', 'text-rosewood-900');
+      btn.classList.add('bg-mauve-600', 'text-white');
+    }
+
+    function clicarComprar(nome, preco, idx, abrirSacola) {
+      if (typeof adicionarAoCarrinho === 'function') {
+        adicionarAoCarrinho(nome, preco, tamanhosSelecionados[idx], abrirSacola);
+      } else {
+        alert('Verifique se o arquivo carrinho.js está salvo na mesma pasta do site!');
+      }
+    }
+
+    grid.innerHTML = products.map((product, idx) => {
+      const placeholder = `https://placehold.co/600x800/F9EBEF/3B242B?text=${encodeURIComponent(product.name)}`;
+      return `
+        <article class="bg-white rounded-2xl p-3.5 border border-blush-200 shadow-xs flex flex-col">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-blush-100 mb-3.5">
+            <img src="${product.image}" alt="${product.name}"
+              onerror="this.onerror=null;this.src='${placeholder}';"
+              class="w-full h-full object-cover">
+          </div>
+
+          <h2 class="font-serif text-xl text-rosewood-900 leading-snug mb-1">${product.name}</h2>
+          <p class="text-base font-semibold text-mauve-600 mb-3">${precoBR(product.price)}</p>
+
+          <div class="mt-auto pt-3 border-t border-blush-200 flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] uppercase tracking-wider text-rosewood-800/70">Tamanho:</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${product.sizes.map(size => `
+                <button type="button" onclick="selecionarTamanho(${idx}, '${size}', this)"
+                  class="px-2.5 py-1 rounded-md bg-blush-100 text-rosewood-900 text-xs font-medium hover:bg-blush-200 transition-colors">
+                  ${size}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="clicarComprar('${product.name}', ${product.price}, ${idx}, false)"
+              class="rounded-lg border border-mauve-600 text-mauve-600 hover:bg-blush-100 text-[11px] uppercase tracking-wider font-medium py-2 transition-colors">
+              + Carrinho
+            </button>
+            <button type="button" onclick="clicarComprar('${product.name}', ${product.price}, ${idx}, true)"
+              class="rounded-lg bg-mauve-600 hover:bg-rosewood-800 text-white text-[11px] uppercase tracking-wider font-medium py-2 transition-colors">
+              Comprar
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  </script>
+  <script src="carrinho.js"></script>
+</body>
+</html>
